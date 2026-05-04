@@ -1,0 +1,78 @@
+<!-- pages/settings/settings.wxml -->
+<view class="page-container">
+  <view class="header">
+    <text class="page-title">系统设置</text>
+  </view>
+
+  <view class="settings-group">
+    <view class="group-title">参数配置</view>
+    
+    <view class="setting-card">
+      <view class="setting-header">
+        <view class="setting-info">
+          <text class="setting-name">代谢半衰期</text>
+          <text class="setting-desc">个体差异，一般为4-6小时</text>
+        </view>
+        <text class="setting-val">{{halfLifeHours}} 小时</text>
+      </view>
+      <slider class="slider-control" value="{{halfLifeHours}}" min="3" max="8" step="0.5" activeColor="#FF6B9D" backgroundColor="#333333" block-size="20" block-color="#FFFFFF" bindchange="handleHalfLifeChange" />
+    </view>
+
+    <view class="setting-card">
+      <view class="setting-header">
+        <view class="setting-info">
+          <text class="setting-name">每日安全上限</text>
+          <text class="setting-desc">成人建议不超过400mg</text>
+        </view>
+        <text class="setting-val">{{dailyLimit}} mg</text>
+      </view>
+      <slider class="slider-control" value="{{dailyLimit}}" min="200" max="600" step="50" activeColor="#FFB84D" backgroundColor="#333333" block-size="20" block-color="#FFFFFF" bindchange="handleDailyLimitChange" />
+    </view>
+
+    <view class="setting-card">
+      <view class="setting-header">
+        <view class="setting-info">
+          <text class="setting-name">睡眠安全线</text>
+          <text class="setting-desc">睡前体内需低于此浓度</text>
+        </view>
+        <text class="setting-val">{{safeSleepLimit}} mg</text>
+      </view>
+      <slider class="slider-control" value="{{safeSleepLimit}}" min="0" max="100" step="10" activeColor="#4CD964" backgroundColor="#333333" block-size="20" block-color="#FFFFFF" bindchange="handleSafeLimitChange" />
+    </view>
+  </view>
+
+  <view class="settings-group">
+    <view class="group-title">数据与系统</view>
+    
+    <view class="action-list">
+      <view class="action-item" bindtap="handleAbout">
+        <view class="action-left">
+          <text class="action-icon">📖</text>
+          <text class="action-name">关于与科学参考</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+
+      <view class="action-item" bindtap="handleExportData">
+        <view class="action-left">
+          <text class="action-icon">📄</text>
+          <text class="action-name">导出数据</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+      
+      <view class="action-item" bindtap="handleClearAll">
+        <view class="action-left">
+          <text class="action-icon">🗑️</text>
+          <text class="action-name text-danger">清除所有记录</text>
+        </view>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-info">
+    <text class="app-name">MyCofinee v1.0.0</text>
+    <text class="app-desc">保持清醒，健康饮用</text>
+  </view>
+</view>

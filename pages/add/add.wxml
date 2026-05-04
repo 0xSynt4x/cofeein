@@ -1,0 +1,100 @@
+<!-- pages/add/add.wxml -->
+<view class="page-container">
+  <view class="header">
+    <text class="page-title">记录饮品</text>
+  </view>
+
+  <scroll-view class="category-tabs" scroll-x enable-flex>
+    <view class="tab-pill {{currentCategory === item.value ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="value"
+          bindtap="handleCategoryChange"
+          data-category="{{item.value}}">
+      <text class="tab-text">{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <scroll-view class="drink-list" scroll-y>
+    <view class="drink-grid">
+      <view class="drink-item"
+            wx:for="{{filteredDrinks}}"
+            wx:key="id"
+            bindtap="handleSelectDrink"
+            data-drink="{{item}}">
+         <view class="drink-icon-wrap">
+           <text class="drink-icon">{{item.category === 'coffee' ? '☕' : (item.category === 'tea' ? '🍵' : (item.category === 'energyDrink' ? '⚡' : '🥤'))}}</text>
+         </view>
+        <view class="drink-info">
+          <text class="drink-name">{{item.name}}</text>
+          <text class="drink-brand">{{item.brand}}</text>
+        </view>
+        <view class="drink-caffeine-tag">
+          <text>{{item.baseCaffeine}}mg</text>
+        </view>
+      </view>
+    </view>
+    <view class="bottom-spacer"></view>
+  </scroll-view>
+
+  <!-- 底部弹出配置面板 -->
+  <view class="overlay" wx:if="{{selectedDrink}}" bindtap="handleClosePanel"></view>
+  <view class="bottom-sheet {{selectedDrink ? 'show' : ''}}">
+    <view class="sheet-indicator"></view>
+    
+    <view class="sheet-header">
+      <view class="selected-drink-info">
+        <text class="selected-name">{{selectedDrink.name}}</text>
+        <text class="selected-brand">{{selectedDrink.brand}}</text>
+      </view>
+      <view class="close-btn" bindtap="handleClosePanel">×</view>
+    </view>
+
+    <scroll-view class="sheet-body" scroll-y>
+      <!-- 杯型选择 -->
+      <view class="config-section">
+        <text class="section-label">选择杯型</text>
+        <view class="size-selector">
+          <view class="size-item {{selectedSize === 'SMALL' ? 'active' : ''}}" bindtap="handleSizeChange" data-size="SMALL">
+            <view class="cup-icon small"></view>
+            <text>中杯</text>
+          </view>
+          <view class="size-item {{selectedSize === 'MEDIUM' ? 'active' : ''}}" bindtap="handleSizeChange" data-size="MEDIUM">
+            <view class="cup-icon medium"></view>
+            <text>大杯</text>
+          </view>
+          <view class="size-item {{selectedSize === 'LARGE' ? 'active' : ''}}" bindtap="handleSizeChange" data-size="LARGE">
+            <view class="cup-icon large"></view>
+            <text>超大杯</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 时间选择 -->
+      <view class="config-section">
+        <text class="section-label">饮用时间</text>
+        <picker mode="time" value="{{selectedTime}}" bindchange="handleTimeChange">
+          <view class="time-picker-btn">
+            <text class="time-val">{{selectedTime}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 预估展示 -->
+      <view class="preview-card">
+        <view class="preview-info">
+          <text class="preview-title">预估摄入咖啡因</text>
+          <text class="preview-desc">基于标准配方估算</text>
+        </view>
+        <view class="preview-val-wrap">
+          <text class="preview-val">{{previewAmount}}</text>
+          <text class="preview-unit">mg</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="sheet-footer">
+      <button class="btn-confirm" bindtap="handleConfirm">记录这杯</button>
+    </view>
+  </view>
+</view>

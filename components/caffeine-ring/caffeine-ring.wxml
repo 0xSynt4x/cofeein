@@ -1,0 +1,40 @@
+<!-- components/caffeine-ring/caffeine-ring.wxml -->
+<view class="ring-wrapper">
+  <view class="ring-bg">
+    <!-- 外圈发光效果 -->
+    <view class="ring-glow" style="box-shadow: 0 0 40rpx 10rpx {{progressColor}}33;"></view>
+    
+    <!-- 进度条 -->
+    <view class="ring-progress-container">
+      <view class="ring-progress" style="
+        background: conic-gradient(
+          {{progressColor}} {{progressAngle}}deg,
+          transparent {{progressAngle}}deg
+        );
+      "></view>
+    </view>
+    
+    <!-- 内圈 -->
+    <view class="ring-inner">
+      <view class="caffeine-content">
+        <text class="caffeine-val">{{currentCaffeine}}</text>
+        <text class="caffeine-unit">mg</text>
+      </view>
+      <view class="caffeine-desc">当前体内咖啡因</view>
+    </view>
+  </view>
+
+  <view class="status-badge {{statusClass}}">
+    <view class="status-dot" style="background-color: {{progressColor}}"></view>
+    <text class="status-text">{{statusText}}</text>
+  </view>
+
+  <view class="time-tip" wx:if="{{hoursUntilSafe > 0}}">
+    <text class="tip-icon">🌙</text>
+    <text>预计 <text class="highlight">{{safeTimeText}}</text> 降至睡眠安全线</text>
+  </view>
+  <view class="time-tip" wx:else>
+    <text class="tip-icon">✨</text>
+    <text>当前咖啡因水平不会影响睡眠</text>
+  </view>
+</view>

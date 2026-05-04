@@ -1,0 +1,68 @@
+<!-- pages/history/history.wxml -->
+<view class="page-container">
+  <view class="header">
+    <text class="page-title">历史分析</text>
+  </view>
+
+  <view class="overview-cards">
+    <view class="data-card">
+      <text class="card-label">本周总计</text>
+      <view class="card-val-wrap">
+        <text class="card-val">{{stats.weekTotal}}</text>
+        <text class="card-unit">mg</text>
+      </view>
+    </view>
+    <view class="data-card">
+      <text class="card-label">日均摄入</text>
+      <view class="card-val-wrap">
+        <text class="card-val">{{stats.averageDaily}}</text>
+        <text class="card-unit">mg</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-box">
+    <view class="box-header">
+      <text class="box-title">近7天趋势</text>
+    </view>
+    <view class="bar-chart">
+      <view class="bar-item" wx:for="{{chartData}}" wx:key="date">
+        <view class="bar-track">
+          <view class="bar-fill" style="height: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+        <text class="bar-date">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-list">
+    <view class="box-header">
+      <text class="box-title">每日明细</text>
+    </view>
+    
+    <view class="daily-group" wx:for="{{historyData}}" wx:key="date">
+      <view class="daily-header">
+        <view class="daily-date-info">
+          <text class="daily-date">{{item.dateDisplay}}</text>
+          <text class="daily-count">{{item.count}}杯</text>
+        </view>
+        <text class="daily-total {{item.total >= 400 ? 'text-danger' : ''}}">{{item.total}}mg</text>
+      </view>
+      
+      <view class="daily-records">
+        <view class="record-row" wx:for="{{item.records}}" wx:for-item="record" wx:key="id">
+          <view class="row-left">
+            <view class="row-dot"></view>
+            <text class="row-name">{{record.drinkName}}</text>
+          </view>
+          <text class="row-amount">+{{record.caffeineAmount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{historyData.length === 0}}">
+      <text class="empty-icon">📊</text>
+      <text class="empty-text">暂无足够的数据</text>
+    </view>
+  </view>
+</view>

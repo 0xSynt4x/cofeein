@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Kilo CLI files (if using Kilo)
+.kilo/
+
+# Project output
+unpackage/
+dist/
+
+# User data (localStorage)
+# wx.storage data files are stored by WeChat DevTools
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Editor files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Sensitive data (should be in .env or similar, never committed)
+*.key
+*.pem
+.env

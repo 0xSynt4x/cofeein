@@ -1,0 +1,97 @@
+<!-- pages/about/about.wxml -->
+<view class="page-container">
+  <view class="header">
+    <text class="page-title">权威咖啡因数据参考</text>
+    <text class="page-desc">为了确保本项目数据的严谨性、科学性，MyCofinee 的核心计算模型及相关建议均参考了权威机构的官方数据。</text>
+  </view>
+
+  <view class="accordion">
+    <!-- Section 1 -->
+    <view class="accordion-item">
+      <view class="accordion-header" bindtap="toggleSection" data-index="0">
+        <text class="accordion-title">一、 每日安全摄入上限（权威指南）</text>
+        <text class="accordion-icon">{{activeIndex === 0 ? '−' : '+'}}</text>
+      </view>
+      <view class="accordion-content {{activeIndex === 0 ? 'show' : ''}}">
+        <view class="content-text">权威机构对不同人群的咖啡因安全摄入量有明确的界定：</view>
+        <view class="content-group">
+          <view class="content-subtitle">1. 健康成年人</view>
+          <view class="content-bullet"><text class="bold">FDA 与 EFSA 统一标准</text>：健康成年人每天的安全咖啡因摄入量上限为 400毫克（mg）。这大约相当于4小杯（每杯约240ml/8盎司）现萃黑咖啡的量。</view>
+          <view class="content-bullet"><text class="bold">单次摄入上限（EFSA数据）</text>：建议成年人单次摄入咖啡因的剂量不应超过 200毫克。</view>
+          <view class="content-bullet"><text class="bold">急性中毒（FDA警告）</text>：短时间内快速摄入 1,200毫克 咖啡因可能会导致癫痫等严重的毒性反应。</view>
+        </view>
+        <view class="content-group">
+          <view class="content-subtitle">2. 孕妇及哺乳期女性</view>
+          <view class="content-bullet"><text class="bold">FDA 与 EFSA 建议</text>：孕期或哺乳期女性的每日咖啡因摄入量应严格控制在 200毫克 以下。</view>
+        </view>
+        <view class="content-group">
+          <view class="content-subtitle">3. 儿童与青少年</view>
+          <view class="content-bullet"><text class="bold">EFSA（欧洲食品安全局）</text>：建议儿童和青少年的每日安全摄入量为 不超过 3毫克/公斤（体重）。</view>
+          <view class="content-bullet"><text class="bold">美国儿科学会与FDA</text>：不建议儿童摄入咖啡因；12岁至18岁的青少年每日咖啡因摄入量不应超过 100毫克。</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Section 2 -->
+    <view class="accordion-item">
+      <view class="accordion-header" bindtap="toggleSection" data-index="1">
+        <text class="accordion-title">二、 常见饮料咖啡因含量（权威数据）</text>
+        <text class="accordion-icon">{{activeIndex === 1 ? '−' : '+'}}</text>
+      </view>
+      <view class="accordion-content {{activeIndex === 1 ? 'show' : ''}}">
+        <view class="content-text">以下数据源自美国农业部（USDA）数据库及妙佑医疗国际（Mayo Clinic）的统计，以标准杯 240毫升（8盎司） 为基准（浓缩咖啡除外）：</view>
+        <view class="content-bullet">☕ <text class="bold">现萃咖啡（Brewed Coffee）</text>：约 96 mg / 240ml</view>
+        <view class="content-bullet">☕ <text class="bold">意式浓缩咖啡（Espresso）</text>：约 63 - 64 mg / 30ml (1盎司)</view>
+        <view class="content-bullet">❄️ <text class="bold">冷萃咖啡（Cold Brew）</text>：受浸泡时间影响很大，星巴克470ml杯型约含 196 mg</view>
+        <view class="content-bullet">💧 <text class="bold">脱咖啡因咖啡（Decaf Coffee）</text>：并非完全没有，约 1 - 2 mg / 240ml</view>
+        <view class="content-bullet">🫖 <text class="bold">红茶（Brewed Black Tea）</text>：约 47 - 48 mg / 240ml</view>
+        <view class="content-bullet">🍵 <text class="bold">绿茶（Brewed Green Tea）</text>：约 28 - 29 mg / 240ml</view>
+        <view class="content-bullet">🥤 <text class="bold">可乐（Cola）</text>：约 33 mg / 240ml</view>
+        <view class="content-bullet">⚡ <text class="bold">能量饮料（Energy Drinks）</text>：常见品牌约含 79 - 100 mg / 240ml（大罐装可达 100-300 mg）</view>
+        <view class="content-note">*(注：实际含量会因咖啡豆/茶叶品种、烘焙程度和萃取时间有所波动，但上述数值是医学界与营养学界通用的标准参考值)*</view>
+      </view>
+    </view>
+
+    <!-- Section 3 -->
+    <view class="accordion-item">
+      <view class="accordion-header" bindtap="toggleSection" data-index="2">
+        <text class="accordion-title">三、 咖啡因的半衰期与代谢</text>
+        <text class="accordion-icon">{{activeIndex === 2 ? '−' : '+'}}</text>
+      </view>
+      <view class="accordion-content {{activeIndex === 2 ? 'show' : ''}}">
+        <view class="content-text">咖啡因的代谢主要在肝脏中通过细胞色素 P450 1A2 (CYP1A2) 酶进行。它的半衰期（体内咖啡因浓度降至一半所需的时间）因人而异：</view>
+        <view class="content-group">
+          <view class="content-subtitle">1. 健康成年人</view>
+          <view class="content-bullet">平均半衰期在 3 到 7 小时 之间，通常以 5 小时 左右为平均参考值。</view>
+        </view>
+        <view class="content-group">
+          <view class="content-subtitle">2. 孕妇人群</view>
+          <view class="content-bullet">由于孕期体内激素变化抑制了代谢酶的活性，孕妇代谢咖啡因的速度会大幅减慢。在妊娠晚期，半衰期甚至可延长至 15 到 16 小时。</view>
+        </view>
+        <view class="content-group">
+          <view class="content-subtitle">3. 新生儿与早产儿</view>
+          <view class="content-bullet">由于肝脏和肾脏功能尚未发育完全，新生儿的咖啡因半衰期极长，通常在 65 到 130 小时 之间，早产儿甚至可达 100 小时以上。</view>
+        </view>
+        <view class="content-group">
+          <view class="content-subtitle">4. 其他影响因素</view>
+          <view class="content-bullet"><text class="bold">口服避孕药</text>：由于甾体激素共用代谢酶，服用口服避孕药的女性咖啡因半衰期通常会延长一倍。</view>
+          <view class="content-bullet"><text class="bold">吸烟者</text>：重度吸烟会加速咖啡因的清除，使其半衰期缩短多达一半。</view>
+          <view class="content-bullet"><text class="bold">肝病患者</text>：肝脏疾病会降低 P450 酶的活性，从而显著延长咖啡因的半衰期。</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Section 4 -->
+    <view class="accordion-item">
+      <view class="accordion-header" bindtap="toggleSection" data-index="3">
+        <text class="accordion-title">四、 数据引用出处</text>
+        <text class="accordion-icon">{{activeIndex === 3 ? '−' : '+'}}</text>
+      </view>
+      <view class="accordion-content {{activeIndex === 3 ? 'show' : ''}}">
+        <view class="content-bullet">✅ <text class="bold">每日上限数据来源</text>：U.S. Food and Drug Administration (FDA) & European Food Safety Authority (EFSA)。</view>
+        <view class="content-bullet">✅ <text class="bold">饮品含量数据来源</text>：U.S. Department of Agriculture (USDA) FoodData Central & Mayo Clinic Nutrition Health Library。</view>
+        <view class="content-bullet">✅ <text class="bold">代谢与半衰期数据来源</text>：National Center for Biotechnology Information (NCBI) & 临床药代动力学相关研究。</view>
+      </view>
+    </view>
+  </view>
+</view>
