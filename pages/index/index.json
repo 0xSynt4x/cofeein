@@ -1,6 +1,0 @@
-{
-  "navigationBarTitleText": "今日",
-  "usingComponents": {
-    "caffeine-ring": "/components/caffeine-ring/caffeine-ring"
-  }
-}

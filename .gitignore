@@ -4,13 +4,8 @@ node_modules/
 # Kilo CLI files (if using Kilo)
 .kilo/
 
-# Project output
-unpackage/
+# Build output
 dist/
-
-# User data (localStorage)
-# wx.storage data files are stored by WeChat DevTools
-*.log
 
 # OS files
 .DS_Store
@@ -26,7 +21,8 @@ Thumbs.db
 *.njsproj
 *.sln
 
-# Sensitive data (should be in .env or similar, never committed)
+# Sensitive data
 *.key
 *.pem
 .env
+.github-token
