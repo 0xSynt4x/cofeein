@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Kilo CLI files (if using Kilo)
+.kilo/
+
+# Build output
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Editor files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Sensitive data
+*.key
+*.pem
+.env
+.github-token
